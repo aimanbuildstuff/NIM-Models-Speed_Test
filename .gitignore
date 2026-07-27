@@ -49,4 +49,5 @@ Thumbs.db
 # ── Misc project leftovers ───────────────────────────
 Testing-NIM/
 *.log
+results.json.tmp
 node_modules/

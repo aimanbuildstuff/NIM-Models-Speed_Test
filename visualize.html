@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>NVIDIA NIM — LLM Speed Benchmark</title>
+    <title>NVIDIA + OpenAI LLM Speed Benchmark</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap");
 
@@ -59,7 +59,7 @@
         margin-bottom: 56px;
       }
 
-      .nvidia-badge {
+      .provider-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -182,6 +182,17 @@
         text-overflow: ellipsis;
       }
 
+      .model-provider {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--cyan);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
       .bar-track {
         flex: 1;
         height: var(--bar-h);
@@ -297,11 +308,11 @@
 
     <div class="content">
       <div class="header">
-        <div class="nvidia-badge">⬛ NVIDIA NIM</div>
+        <div class="provider-badge">NVIDIA NIM + OPENAI</div>
         <h1>LLM Speed Benchmark</h1>
         <p class="subtitle">
-          Same prompt · All free endpoints · Ranked by
-          <span>tokens / second</span>
+          Same prompt · Connected providers · Ranked by
+          <span>visible output tokens / second</span>
         </p>
       </div>
 
@@ -321,7 +332,7 @@
       </div>
 
       <div class="chart-wrap">
-        <div class="chart-title">Tokens per Second ↑ (higher is better)</div>
+        <div class="chart-title">Provider-reported visible output tokens per second (higher is better)</div>
         <div id="chart">
           <div id="loading">
             <div class="spinner"></div>
@@ -338,7 +349,7 @@
         <span
           >"What is the capital of India? Please answer in one sentence."</span
         >
-        &nbsp;·&nbsp; API: <span>integrate.api.nvidia.com/v1</span>
+        &nbsp;·&nbsp; Routes: <span>NVIDIA NIM direct + OpenAI via OpenCode /connect</span>
       </div>
     </div>
 
@@ -393,9 +404,34 @@
           const res = await fetch("results.json");
           if (!res.ok) throw new Error("results.json not found");
           data = await res.json();
+          if (
+            !Array.isArray(data) ||
+            data.some(
+              (result) =>
+                result.metric !== "visible_output_tokens" ||
+                typeof result.provider !== "string" ||
+                typeof result.id !== "string" ||
+                typeof result.label !== "string" ||
+                !["ok", "error"].includes(result.status) ||
+                !Number.isFinite(result.tokens_per_second) ||
+                result.tokens_per_second < 0,
+            )
+          ) {
+            throw new Error(
+              "results.json is legacy or invalid; run benchmark.py --restart",
+            );
+          }
         } catch (e) {
-          document.getElementById("loading").innerHTML =
-            `<p style="color:#f87171">⚠ ${e.message}<br>Run benchmark.py first, then open this file.</p>`;
+          const message = document.createElement("p");
+          message.style.color = "#f87171";
+          message.append(
+            document.createTextNode(e.message),
+            document.createElement("br"),
+            document.createTextNode(
+              "Run benchmark.py first, then open this file.",
+            ),
+          );
+          document.getElementById("loading").replaceChildren(message);
           return;
         }
 
@@ -404,10 +440,10 @@
           .sort((a, b) => b.tokens_per_second - a.tokens_per_second);
         const errors = data.filter((d) => d.status !== "ok");
         const all = [...ok, ...errors];
-        const maxTps = ok.length ? ok[0].tokens_per_second : 1;
+        const maxTps = Math.max(ok.length ? ok[0].tokens_per_second : 0, 1);
 
         // summary cards
-        document.getElementById("card-models").textContent = ok.length;
+        document.getElementById("card-models").textContent = data.length;
         document.getElementById("card-fastest").textContent = ok.length
           ? ok[0].tokens_per_second.toFixed(1)
           : "—";
@@ -427,19 +463,42 @@
 
           const row = document.createElement("div");
           row.className = "bar-row" + (isError ? " error-row" : "");
-          row.innerHTML = `
-      <div class="rank">${isError ? "✗" : i + 1}</div>
-      <div class="model-name" title="${d.id}">${d.label}</div>
-      <div class="bar-track">
-        <div class="bar-fill ${isTop ? "top" : ""}" data-pct="${pct}" style="width:0%"></div>
-      </div>
-      <div class="bar-val">
-        ${
-          isError
-            ? `<span style="font-size:10px;color:#6b7280">error</span>`
-            : `${d.tokens_per_second.toFixed(1)} <span class="unit">tok/s</span>`
-        }
-      </div>`;
+
+          const rank = document.createElement("div");
+          rank.className = "rank";
+          rank.textContent = isError ? "x" : i + 1;
+
+          const modelName = document.createElement("div");
+          modelName.className = "model-name";
+          modelName.title = `${d.provider}/${d.id}`;
+          const provider = document.createElement("span");
+          provider.className = "model-provider";
+          provider.textContent = d.provider;
+          modelName.append(provider, document.createTextNode(d.label));
+
+          const barTrack = document.createElement("div");
+          barTrack.className = "bar-track";
+          const barFill = document.createElement("div");
+          barFill.className = "bar-fill" + (isTop ? " top" : "");
+          barFill.dataset.pct = pct;
+          barFill.style.width = "0%";
+          barTrack.appendChild(barFill);
+
+          const barValue = document.createElement("div");
+          barValue.className = "bar-val";
+          if (isError) {
+            barValue.textContent = "error";
+          } else {
+            const unit = document.createElement("span");
+            unit.className = "unit";
+            unit.textContent = " tok/s";
+            barValue.append(
+              document.createTextNode(d.tokens_per_second.toFixed(1)),
+              unit,
+            );
+          }
+
+          row.append(rank, modelName, barTrack, barValue);
           chart.appendChild(row);
         });
 

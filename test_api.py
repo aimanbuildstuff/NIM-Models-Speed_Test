@@ -5,6 +5,6 @@ load_dotenv()
 api_key = os.getenv("NVIDIA_API_KEY")
 
 if api_key:
-    print(f"Key loaded: {api_key[:10]}...")
+    print("NVIDIA API key is configured.")
 else:
-    print("KEY NOT FOUND")
+    print("NVIDIA API key is not configured.")

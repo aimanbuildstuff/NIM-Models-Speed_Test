@@ -1,8 +1,11 @@
 [
-  { "id": "z-ai/glm-5.2",                 "label": "GLM 5.2" },
-  { "id": "minimaxai/minimax-m3",         "label": "MiniMax M3" },
-  { "id": "deepseek-ai/deepseek-v4-pro",  "label": "DeepSeek V4 Pro" },
-  { "id": "deepseek-ai/deepseek-v4-flash","label": "DeepSeek V4 Flash" },
-  { "id": "google/gemma-4-31b-it",        "label": "Gemma 4 31B" },
-  { "id": "stepfun-ai/step-3.7-flash",    "label": "Step 3.7 Flash" }
+  { "provider": "nvidia", "id": "z-ai/glm-5.2",                  "label": "GLM 5.2" },
+  { "provider": "nvidia", "id": "minimaxai/minimax-m3",          "label": "MiniMax M3" },
+  { "provider": "nvidia", "id": "deepseek-ai/deepseek-v4-pro",   "label": "DeepSeek V4 Pro" },
+  { "provider": "nvidia", "id": "deepseek-ai/deepseek-v4-flash", "label": "DeepSeek V4 Flash" },
+  { "provider": "nvidia", "id": "google/gemma-4-31b-it",         "label": "Gemma 4 31B" },
+  { "provider": "nvidia", "id": "stepfun-ai/step-3.7-flash",     "label": "Step 3.7 Flash" },
+  { "provider": "openai", "id": "gpt-5.6-sol",                   "label": "GPT-5.6 Sol" },
+  { "provider": "openai", "id": "gpt-5.6-luna",                  "label": "GPT-5.6 Luna" },
+  { "provider": "openai", "id": "gpt-5.6-terra",                 "label": "GPT-5.6 Terra" }
 ]
