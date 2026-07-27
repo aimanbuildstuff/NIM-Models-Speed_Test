@@ -12,7 +12,22 @@ parser = argparse.ArgumentParser(description="NVIDIA NIM LLM Speed Benchmark")
 group = parser.add_mutually_exclusive_group()
 group.add_argument("--resume", action="store_true", help="Continue from last completed model (default)")
 group.add_argument("--restart", action="store_true", help="Delete results.json and start from scratch")
+parser.add_argument(
+    "--models",
+    type=str,
+    default=None,
+    help="Comma-separated list of model IDs to benchmark (overrides models.json). "
+         "Also settable via BENCHMARK_MODELS in .env.",
+)
 args = parser.parse_args()
+
+# Resolve the model filter from either CLI flag or .env (CLI takes precedence)
+requested_models = args.models or os.getenv("BENCHMARK_MODELS")
+requested_models = (
+    [m.strip() for m in requested_models.split(",") if m.strip()]
+    if requested_models
+    else None
+)
 
 API_KEY = os.getenv("NVIDIA_API_KEY")
 BASE_URL = "https://integrate.api.nvidia.com/v1"
@@ -25,6 +40,21 @@ client = OpenAI(base_url=BASE_URL, api_key=API_KEY, timeout=REQUEST_TIMEOUT)
 
 with open("models.json") as f:
     models = json.load(f)
+
+# If the user specified a subset of models, filter to those only.
+if requested_models:
+    filtered = [
+        m for m in models
+        if m["id"] in requested_models
+    ]
+    missing = set(requested_models) - {m["id"] for m in models}
+    if missing:
+        print(f"⚠  Warning: these requested model IDs were not found in models.json and will be skipped: {', '.join(sorted(missing))}")
+    models = filtered
+    print(f"⛔ Filtering to {len(models)} requested model(s): {', '.join(m['id'] for m in models)}")
+    if not models:
+        print("No matching models to benchmark. exiting.")
+        sys.exit(0)
 
 # Load existing results so we can resume
 if args.restart and os.path.exists(RESULTS_FILE):

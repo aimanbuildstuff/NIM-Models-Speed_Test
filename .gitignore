@@ -1,2 +1,52 @@
+# ── Secrets & env files ──────────────────────────────
 .env
+.env.*
+!.env.example
+*.env
+secrets.json
+*_secret*
+*credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# ── Test / coverage / cache ──────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ── Editor / OS junk ─────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Misc project leftovers ───────────────────────────
 Testing-NIM/
+*.log
+node_modules/

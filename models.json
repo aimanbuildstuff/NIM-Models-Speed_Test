@@ -1,22 +1,8 @@
 [
-  { "id": "nvidia/nemotron-3-content-safety",               "label": "Nemotron Content Safety" },
-  { "id": "z-ai/glm4.7",                                    "label": "GLM 4.7" },
-  { "id": "minimaxai/minimax-m2.7",                         "label": "MiniMax M2.7" },
-  { "id": "stepfun-ai/step-3.5-flash",                      "label": "Step 3.5 Flash" },
-  { "id": "moonshotai/kimi-k2-thinking",                    "label": "Kimi K2 Thinking" },
-  { "id": "mistralai/mistral-large-3-675b-instruct-2512",   "label": "Mistral Large 3 675B" },
-  { "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",   "label": "Nemotron Safety Guard 8B" },
-  { "id": "bytedance/seed-oss-36b-instruct",                "label": "Seed OSS 36B" },
-  { "id": "qwen/qwen3-coder-480b-a35b-instruct",            "label": "Qwen3 Coder 480B" },
-  { "id": "moonshotai/kimi-k2-instruct",                    "label": "Kimi K2" },
-  { "id": "mistralai/magistral-small-2506",                 "label": "Magistral Small" },
-  { "id": "meta/llama-guard-4-12b",                         "label": "Llama Guard 4 12B" },
-  { "id": "google/gemma-3n-e4b-it",                         "label": "Gemma 3n E4B" },
-  { "id": "google/gemma-3n-e2b-it",                         "label": "Gemma 3n E2B" },
-  { "id": "mistralai/mistral-nemotron",                     "label": "Mistral Nemotron" },
-  { "id": "meta/llama-4-maverick-17b-128e-instruct",        "label": "Llama-4 Maverick 17B" },
-  { "id": "abacusai/dracarys-llama-3.1-70b-instruct",       "label": "Dracarys 70B" },
-  { "id": "nvidia/nemotron-mini-4b-instruct",               "label": "Nemotron Mini 4B" },
-  { "id": "google/gemma-2-2b-it",                           "label": "Gemma 2 2B" },
-  { "id": "upstage/solar-10.7b-instruct",                   "label": "Solar 10.7B" }
+  { "id": "z-ai/glm-5.2",                 "label": "GLM 5.2" },
+  { "id": "minimaxai/minimax-m3",         "label": "MiniMax M3" },
+  { "id": "deepseek-ai/deepseek-v4-pro",  "label": "DeepSeek V4 Pro" },
+  { "id": "deepseek-ai/deepseek-v4-flash","label": "DeepSeek V4 Flash" },
+  { "id": "google/gemma-4-31b-it",        "label": "Gemma 4 31B" },
+  { "id": "stepfun-ai/step-3.7-flash",    "label": "Step 3.7 Flash" }
 ]
